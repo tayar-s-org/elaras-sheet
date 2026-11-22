@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Field, NumberField } from "../../ui/Field.jsx";
 import { stageForXP } from "../../catalogRules.js";
 import { MAX_MONEY } from "../../money.js";
+import Templates from "../../Templates.jsx";
 import TokenMaker from "../token/TokenMaker.jsx";
 import { uploadTokenImage, tokenUrl, saveTokenArtwork } from "../../lib/tokens.js";
 
@@ -38,7 +39,7 @@ export default function IdentityTab({ auth, c, d, update, rule, setC, setToast }
                     onChange={(e) => update("age", e.target.value)}
                   />
                 </Field>
-                <Field label="Raça atual" hint="Escolha no Guia de criação (menu lateral) para aplicar os traços da raça.">
+                <Field label="Raça atual" hint="Escolha em “Começar com o livro”, logo abaixo, para aplicar os traços da raça.">
                   <input value={c.race} maxLength={100} onChange={e => update("race", e.target.value)} disabled={Boolean(c.raceId)} />
                 </Field>
                 <Field label="Vila de origem">
@@ -70,6 +71,7 @@ export default function IdentityTab({ auth, c, d, update, rule, setC, setToast }
                   </Field>
                 </div>
               </div>
+              <Templates character={c} onChange={setC} onLoad={(title, action) => setConfirm({ title, text: "A ficha atual será substituída.", action })} />
               <div className="item-card token-card">
                 {tokenSrc ? <img className="token-thumb" src={tokenSrc} alt={`Token de ${c.name || "personagem"}`} /> : <span className="token-thumb empty" aria-hidden="true">?</span>}
                 <div>

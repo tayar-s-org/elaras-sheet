@@ -11,4 +11,3 @@
 .guide-costs thead th { background: var(--surface-soft); font-size: .78rem; @apply text-app-muted; }
 .guide-costs tbody th { @apply text-app-accent; }
 .guide-note { font-size: .82rem; }
-.guide-shortcuts { @apply m-[28px_0_8px] pt-[18px]; border-top: 1px solid var(--border); }

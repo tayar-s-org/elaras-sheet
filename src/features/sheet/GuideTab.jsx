@@ -1,5 +1,4 @@
 import React from "react";
-import Templates from "../../Templates.jsx";
 import "./guide.css";
 
 const STEPS = [
@@ -13,14 +12,14 @@ const STEPS = [
   {
     title: "Escolha a raça",
     body: [
-      "Na aba Raças, logo abaixo, aplique uma das 11 raças do livro. Os traços entram nos cálculos sozinhos: atributos que já começam em d6, perícia gratuita, Resistência e Movimento ajustados.",
+      "No módulo Identidade, em Começar com o livro → Raças, aplique uma das 11 raças do livro. Os traços entram nos cálculos sozinhos: atributos que já começam em d6, perícia gratuita, Resistência e Movimento ajustados.",
       "O humano começa com d4 nos cinco atributos e a primeira vantagem da lista é gratuita. Trocar de raça depois mantém os avanços que você já pagou nos atributos.",
     ],
   },
   {
     title: "Parta de um arquétipo (opcional)",
     body: [
-      "Os 16 arquétipos prontos carregam atributos, perícias e vantagens de uma vez, e servem de ponto de partida: depois você ajusta nos módulos da ficha. Se nenhum servir, use Criar o meu e monte o seu, com o saldo de pontos à vista antes de aplicar.",
+      "Ainda em Identidade → Começar com o livro, os 16 arquétipos prontos carregam atributos, perícias e vantagens de uma vez, e servem de ponto de partida: depois você ajusta nos módulos da ficha. Se nenhum servir, use Criar o meu e monte o seu, com o saldo de pontos à vista antes de aplicar.",
       "Aplicar um arquétipo substitui atributos, perícias e vantagens da ficha, por isso o app pede confirmação.",
     ],
   },
@@ -72,8 +71,8 @@ const STEPS = [
   },
 ];
 
-// Guia de criação: passo a passo para montar uma ficha e os atalhos do livro (raças, arquétipos, arquétipo próprio).
-export default function GuideTab({ c, setC, setConfirm }) {
+// Guia de criação: passo a passo para montar uma ficha. Os atalhos do livro (raças, arquétipos) ficam em Identidade.
+export default function GuideTab() {
   return (
     <>
       <p className="intro">
@@ -101,9 +100,6 @@ export default function GuideTab({ c, setC, setConfirm }) {
         </tbody>
       </table>
       <p className="muted guide-note">Os valores são o custo total para chegar àquele dado, partindo do d4 do atributo ou do início da perícia. Complicação menor +3, maior +5; vantagens custam 1, 2, 3…</p>
-
-      <h3 className="guide-shortcuts">Atalhos do livro</h3>
-      <Templates character={c} onChange={setC} onLoad={(title, action) => setConfirm({title, text:"A ficha atual será substituída.", action})} />
     </>
   );
 }
